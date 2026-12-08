@@ -14,7 +14,6 @@ Hand::Hand(const std::array<Point, 21>& landmarks,
      const double confidence): landmarks_(landmarks), handedness_(handedness), confidence_(confidence) {}
 
 
-
 Point Hand::getLandmark(LandmarkType type) const {
   return landmarks_[static_cast<std::size_t>(type)];
 }

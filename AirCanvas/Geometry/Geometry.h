@@ -13,6 +13,7 @@
 
 class Coordinates3D {
 public:
+  Coordinates3D() = default;
   Coordinates3D(long double x, long double y, long double z);
   
   std::array<long double, 3> getCoordinates() const;
