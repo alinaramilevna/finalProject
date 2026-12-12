@@ -11,14 +11,16 @@
 #include <opencv2/videoio.hpp>
 #include <opencv2/core/mat.hpp>
 
-class Camera {
+#include "Interfaces.h"
+
+class Camera final : public ICamera {
 public:
   // получаем номер камеры, захватываем ее
   // захватываем ресурсы камеры, если что то не так - exception
   void open(int camera);
   
   // пытаемся получить кадр и отдаем его если все ок
-  cv::Mat read();
+  cv::Mat read() override;
   
   
   // закрываем камеру, освобождаем ресурс

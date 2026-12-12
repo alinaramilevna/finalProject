@@ -13,7 +13,7 @@
 #include "Geometry.h"
 #include "Landmarks.h"
 
-class Hand {
+class Hand final {
 public:
   
   Hand(const std::array<Point, 21>& landmarks,
