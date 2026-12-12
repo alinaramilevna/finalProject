@@ -47,11 +47,23 @@ cmake --install opencv-build
 
 Если OpenCV 4 установлен в другом месте: `export OPENCV_PREFIX=/путь`.
 
+
 ### Ubuntu / Debian
 
 ```bash
 sudo apt-get install -y build-essential git python3 python3-numpy libopencv-contrib-dev
 ```
+
+Bazelisk устанавливается по инструкции по ссылке выше.
+
+На Linux также нужен JDK с `javac`. В Ubuntu / Debian установите его и настройте `JAVA_HOME` в том же терминале, где будете собирать проект:
+
+```bash
+sudo apt-get install -y default-jdk
+export JAVA_HOME="$(dirname "$(dirname "$(readlink -f "$(command -v javac)")")")"
+```
+
+В других дистрибутивах Linux установите аналоги указанных пакетов через свой пакетный менеджер; команда настройки `JAVA_HOME` та же.
 
 Bazelisk устанавливается по инструкции по ссылке выше.
 
