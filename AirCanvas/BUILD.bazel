@@ -1,0 +1,35 @@
+load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+
+cc_library(
+    name = "core",
+    srcs = glob(["Camera/*.cpp", "Image/*.cpp", "Hand/*.cpp", "Geometry/*.cpp", "HandTracker/*.cpp", "GestureClassifier/*.cpp", "Canvas/*.cpp"]),
+    hdrs = glob(["*.h", "*/*.h"]),
+    includes = [".", "Camera", "Image", "Hand", "Geometry", "HandTracker", "GestureClassifier", "HoldDetector", "Canvas"],
+    deps = [
+        "//mediapipe/framework:calculator_framework",
+        "//mediapipe/framework/formats:image_frame",
+        "//mediapipe/framework/formats:image_frame_opencv",
+        "//mediapipe/framework/formats:landmark_cc_proto",
+        "//mediapipe/framework/formats:classification_cc_proto",
+        "//mediapipe/framework/port:file_helpers",
+        "//mediapipe/framework/port:parse_text_proto",
+        "//mediapipe/framework/port:opencv_highgui",
+        "//mediapipe/framework/port:opencv_imgproc",
+        "//mediapipe/framework/port:opencv_videoio",
+        "@com_google_absl//absl/status",
+    ],
+)
+
+cc_binary(
+    name = "aircanvas",
+    srcs = ["main.cpp"],
+    data = [
+        "//mediapipe/modules/hand_landmark:hand_landmark_full.tflite",
+        "//mediapipe/modules/palm_detection:palm_detection_full.tflite",
+    ],
+    deps = [
+        ":core",
+        "//mediapipe/graphs/hand_tracking:desktop_tflite_calculators",
+    ],
+)

@@ -25,7 +25,7 @@ public:
   void close();
 
 private:
-  cv::VideoCapture capture;
+  cv::VideoCapture capture_;
 };
 
 #endif // !CAMERA_HPP

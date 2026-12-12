@@ -23,9 +23,11 @@ public:
 
 struct CameraOpenTag {};
 struct FrameReadTag {};
+struct InvalidFrameType {};
 
 using CameraOpenError = TypedLabError<CameraOpenTag>;
 using FrameReadError = TypedLabError<FrameReadTag>;
+using FrameTypeError = TypedLabError<InvalidFrameType>;
 
 
 #endif // !ERRORS_HPP
