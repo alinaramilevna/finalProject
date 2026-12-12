@@ -12,6 +12,16 @@
 
 `C` очищает холст, `Esc` закрывает программу.
 
+## Демо
+
+https://github.com/user-attachments/assets/38740772-e678-45e5-a86c-e6f23140372e
+
+
+
+
+
+
+
 ## Требования
 
 macOS или Linux, веб-камера, Git, Python 3 с NumPy, [Bazelisk](https://github.com/bazelbuild/bazelisk), интернет при первой сборке.
