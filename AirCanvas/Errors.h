@@ -24,10 +24,12 @@ public:
 struct CameraOpenTag {};
 struct FrameReadTag {};
 struct InvalidFrameType {};
+struct CanvasFileTag {};
 
 using CameraOpenError = TypedLabError<CameraOpenTag>;
 using FrameReadError = TypedLabError<FrameReadTag>;
 using FrameTypeError = TypedLabError<InvalidFrameType>;
+using CanvasFileError = TypedLabError<CanvasFileTag>;
 
 
 #endif // !ERRORS_HPP

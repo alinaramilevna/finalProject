@@ -38,7 +38,7 @@ struct GestureResult {
 };
 
 
-class GestureClassifier {
+class GestureClassifier final {
 public:
   // какая поза у руки в этом кадре
   GestureResult classify(const Hand& hand) const;

@@ -24,6 +24,7 @@
 #include <opencv2/core/mat.hpp>
 
 #include "Hand.h"
+#include "Interfaces.h"
 
 
 // Так как landmarks и handedness приходят асинхронно,
@@ -40,18 +41,27 @@ struct PendingResult {
     bool has_handedness = false;
 };
 
-class HandTracker {
+class HandTracker final : public IHandTracker {
 public:
   explicit HandTracker(std::string path_of_config);
+  ~HandTracker() override;
+
+  // граф и колбэки привязаны к this: копировать и перемещать нельзя
+  HandTracker(const HandTracker&) = delete;
+  HandTracker& operator=(const HandTracker&) = delete;
+  HandTracker(HandTracker&&) = delete;
+  HandTracker& operator=(HandTracker&&) = delete;
                   
   void initialize();
   
   // отправляет кадр в граф и ждёт результат
-  std::vector<Hand> process(const cv::Mat& frame);
-  
-  std::vector<Hand> convertToHand(const PendingResult& result);
+  std::vector<Hand> process(const cv::Mat& frame) override;
   
 private:
+  absl::Status convertToHand(const PendingResult& result,
+                             std::vector<Hand>& hands) const;
+
+  bool running_ = false;
   std::string path_of_config_;
   int64_t next_timestamp_ = 0;
   mediapipe::CalculatorGraph graph_;

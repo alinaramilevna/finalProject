@@ -41,7 +41,7 @@ fi
 rm -rf "$MP/aircanvas"
 mkdir -p "$MP/aircanvas"
 cd "$ROOT"
-cp -R BUILD.bazel main.cpp Errors.h Camera Canvas Geometry GestureClassifier Hand HandTracker Image "$MP/aircanvas/"
+cp -R BUILD.bazel main.cpp Errors.h Camera Canvas Geometry GestureClassifier Hand HandTracker Image App "$MP/aircanvas/"
 
 cd "$MP"
 bazelisk build -c opt --define MEDIAPIPE_DISABLE_GPU=1 ${EXTRA[@]+"${EXTRA[@]}"} //aircanvas:aircanvas

@@ -6,10 +6,14 @@
 //
 
 #include "Canvas.h"
+#include "../Errors.h"
 
+#include <algorithm>
 #include <cmath>
+#include <vector>
 #include <stdexcept>
 
+#include <opencv2/imgcodecs.hpp>
 #include <opencv2/imgproc.hpp>
 
 namespace {
@@ -48,12 +52,12 @@ int Canvas::height() const { return image_.rows; }
 void Canvas::setColor(const cv::Scalar& color) { color_ = color; }
 
 void Canvas::addPoint(const Point& point) {
-  lastErasePoint_.reset();   // мы рисуем, а не стираем
+  lastErasePoint_.reset(); 
 
   const cv::Point2d raw(toPixel(point));
   const cv::Point2d smoothed = lastDrawPoint_
       ? smoothing_ * *lastDrawPoint_ + (1.0 - smoothing_) * raw
-      : raw;                 // первая точка линии не сглаживается
+      : raw;             
 
   const cv::Point to(static_cast<int>(std::lround(smoothed.x)),
                      static_cast<int>(std::lround(smoothed.y)));
@@ -64,7 +68,7 @@ void Canvas::addPoint(const Point& point) {
     cv::line(image_, from, to, color_, brushThickness_, cv::LINE_8);
     cv::line(mask_, from, to, cv::Scalar(255), brushThickness_, cv::LINE_8);
   } else {
-    // начало линии: рисуем точку, чтобы одиночное касание тоже оставляло след
+
     const int r = std::max(1, brushThickness_ / 2);
     cv::circle(image_, to, r, color_, cv::FILLED, cv::LINE_8);
     cv::circle(mask_, to, r, cv::Scalar(255), cv::FILLED, cv::LINE_8);
@@ -74,7 +78,7 @@ void Canvas::addPoint(const Point& point) {
 }
 
 void Canvas::erase(const Point& point) {
-  lastDrawPoint_.reset();    // мы стираем, а не рисуем
+  lastDrawPoint_.reset();  
 
   const cv::Point to = toPixel(point);
 
@@ -96,6 +100,34 @@ void Canvas::endStroke() {
 void Canvas::clear() {
   image_.setTo(cv::Scalar::all(0));
   mask_.setTo(cv::Scalar(0));
+  endStroke();
+}
+
+void Canvas::save(const std::string& path) const {
+  std::vector<cv::Mat> channels;
+  cv::split(image_, channels);
+  channels.push_back(mask_);
+  cv::Mat bgra;
+  cv::merge(channels, bgra);
+  if (!cv::imwrite(path, bgra)) {
+    throw CanvasFileError("Cannot save " + path);
+  }
+}
+
+void Canvas::load(const std::string& path) {
+  const cv::Mat bgra = cv::imread(path, cv::IMREAD_UNCHANGED);
+  if (bgra.empty() || bgra.type() != CV_8UC4 || bgra.size() != image_.size()) {
+    throw CanvasFileError("Cannot load " + path);
+  }
+  std::vector<cv::Mat> channels;
+  cv::split(bgra, channels);
+  cv::Mat mask = std::move(channels.back());
+  channels.pop_back();
+  cv::Mat image;
+  cv::merge(channels, image);
+
+  image_ = std::move(image);
+  mask_ = std::move(mask);
   endStroke();
 }
 

@@ -20,14 +20,12 @@ struct HoldResult {
   double progress = 0.0;    // 0..1 для индикатора на экране
 };
 
-class HoldDetector {
+class HoldDetector final {
 public:
   HoldDetector(Pose target,
                std::chrono::milliseconds holdTime,
                std::chrono::milliseconds gracePeriod);
 
-  // вызывается на каждом кадре; время приходит параметром,
-  // чтобы класс можно было тестировать без реального ожидания
   HoldResult update(Pose pose, Clock::time_point now);
 
 private:

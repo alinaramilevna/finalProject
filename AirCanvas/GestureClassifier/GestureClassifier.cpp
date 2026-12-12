@@ -7,6 +7,7 @@
 
 #include "GestureClassifier.h"
 
+#include <algorithm>
 #include <cmath>
 #include <stdexcept>
 #include <array>
@@ -73,13 +74,17 @@ bool GestureClassifier::isFingerExtended(const Hand& hand, Finger finger) const 
   Vector BC = base - joint;
   Vector BA = tip - joint;
   
+  // совпавшие точки: угол не определён, считаем палец согнутым
+  if (BC.getLength() == 0.0L || BA.getLength() == 0.0L) return false;
+
   auto angle = BC.getAngle(BA);
   return (angle >= angleThreshold);
 }
 
 std::array<bool, 5> GestureClassifier::getFingerStates(const Hand& hand) const {
   std::array<bool, 5> states;
-  for (std::size_t i = 0; i < allFingers.size(); ++i) { states.at(i) = isFingerExtended(hand, allFingers.at(i)); }
+  std::transform(allFingers.begin(), allFingers.end(), states.begin(),
+                 [this, &hand](Finger finger) { return isFingerExtended(hand, finger); });
   return states;
 }
 

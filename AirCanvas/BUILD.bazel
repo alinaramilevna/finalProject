@@ -3,9 +3,9 @@ load("@rules_cc//cc:cc_library.bzl", "cc_library")
 
 cc_library(
     name = "core",
-    srcs = glob(["Camera/*.cpp", "Image/*.cpp", "Hand/*.cpp", "Geometry/*.cpp", "HandTracker/*.cpp", "GestureClassifier/*.cpp", "Canvas/*.cpp"]),
+    srcs = glob(["Camera/*.cpp", "Image/*.cpp", "Hand/*.cpp", "Geometry/*.cpp", "HandTracker/*.cpp", "GestureClassifier/*.cpp", "Canvas/*.cpp", "App/*.cpp"]),
     hdrs = glob(["*.h", "*/*.h"]),
-    includes = [".", "Camera", "Image", "Hand", "Geometry", "HandTracker", "GestureClassifier", "HoldDetector", "Canvas"],
+    includes = [".", "Camera", "Image", "Hand", "Geometry", "HandTracker", "GestureClassifier", "Canvas", "App"],
     deps = [
         "//mediapipe/framework:calculator_framework",
         "//mediapipe/framework/formats:image_frame",
@@ -17,7 +17,9 @@ cc_library(
         "//mediapipe/framework/port:opencv_highgui",
         "//mediapipe/framework/port:opencv_imgproc",
         "//mediapipe/framework/port:opencv_videoio",
+        "//mediapipe/framework/port:opencv_imgcodecs",
         "@com_google_absl//absl/status",
+        "@com_google_protobuf//:protobuf",
     ],
 )
 

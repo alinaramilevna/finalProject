@@ -11,6 +11,8 @@
 #include "mediapipe/framework/port/file_helpers.h"
 #include "mediapipe/framework/port/parse_text_proto.h"
 
+#include "google/protobuf/text_format.h"
+
 #include <string>
 #include <stdexcept>
 #include <utility>
@@ -20,15 +22,21 @@
 HandTracker::HandTracker(std::string path_of_config)
     : path_of_config_(std::move(path_of_config)) {}
 
-std::vector<Hand> HandTracker::convertToHand(
-    const PendingResult& result
-) {
-    std::vector<Hand> hands;
+HandTracker::~HandTracker() {
+    if (running_) {
+        // деструктор не бросает исключения
+        graph_.CloseAllInputStreams().IgnoreError();
+        graph_.WaitUntilDone().IgnoreError();
+    }
+}
+
+absl::Status HandTracker::convertToHand(
+    const PendingResult& result,
+    std::vector<Hand>& hands
+) const {
 
     if (result.landmarks.size() != result.handedness.size()) {
-        throw std::runtime_error(
-            "Landmarks and handedness count mismatch"
-        );
+        return absl::InternalError("Landmarks and handedness count mismatch");
     }
 
     for (std::size_t i = 0; i < result.landmarks.size(); ++i) {
@@ -37,7 +45,7 @@ std::vector<Hand> HandTracker::convertToHand(
 
         if (landmark_list.landmark_size() != 21 ||
             classification_list.classification_size() == 0) {
-            throw std::runtime_error("Invalid hand data");
+            return absl::InternalError("Invalid hand data");
         }
 
         std::array<Point, 21> points;
@@ -72,7 +80,7 @@ std::vector<Hand> HandTracker::convertToHand(
         );
     }
 
-    return hands;
+    return absl::OkStatus();
 }
 
 // получение и извлечение пакетов от обработчика
@@ -100,7 +108,10 @@ absl::Status HandTracker::processPacket(
     if (result.has_landmarks && result.has_handedness) {
       std::vector<Hand> current_hands;
 
-      current_hands = convertToHand(result);
+      const absl::Status converted = convertToHand(result, current_hands);
+      if (!converted.ok()) {
+        return converted;
+      }
 
       last_hands_ = std::move(current_hands);
       pending_results_.erase(timestamp);
@@ -146,9 +157,10 @@ void HandTracker::initialize() {
   }
   
   // переводим текст в protobuf
-  mediapipe::CalculatorGraphConfig config = mediapipe::ParseTextProtoOrDie<mediapipe::CalculatorGraphConfig>(
-      calculator_graph_config_contents
-  );
+  mediapipe::CalculatorGraphConfig config;
+  if (!google::protobuf::TextFormat::ParseFromString(calculator_graph_config_contents, &config)) {
+      throw std::runtime_error("Invalid graph config: " + path_of_config_);
+  }
   
   // передаём конфиг графу
   status = graph_.Initialize(config);
@@ -192,6 +204,7 @@ void HandTracker::initialize() {
           "Cannot start graph: " +  std::string(status.message())
       );
   }
+  running_ = true;
 }
 
 std::vector<Hand> HandTracker::process(const cv::Mat& frame) {

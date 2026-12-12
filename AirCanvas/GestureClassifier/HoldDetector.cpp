@@ -22,8 +22,6 @@ HoldResult HoldDetector::update(Pose pose, Clock::time_point now) {
   using std::chrono::duration_cast;
   using std::chrono::milliseconds;
 
-  // если целевую позу не видели дольше допуска, прошлое удержание закончилось,
-  // даже если update() в это время не вызывали
   if (startTime_ && duration_cast<milliseconds>(now - lastSeen_) > gracePeriod_) {
     reset();
   }
@@ -48,7 +46,6 @@ HoldResult HoldDetector::update(Pose pose, Clock::time_point now) {
     return HoldResult{false, 0.0};
   }
 
-  // мигание - состояние не трогаем, прогресс замираем на последнем значении
   return HoldResult{false, progressOf(duration_cast<milliseconds>(lastSeen_ - *startTime_))};
 }
 
