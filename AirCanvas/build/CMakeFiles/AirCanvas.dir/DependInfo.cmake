@@ -9,7 +9,6 @@ set(CMAKE_DEPENDS_LANGUAGES
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/Users/user/olymp/AirCanvas/AirCanvas/Camera/Camera.cpp" "CMakeFiles/AirCanvas.dir/Camera/Camera.cpp.o" "gcc" "CMakeFiles/AirCanvas.dir/Camera/Camera.cpp.o.d"
-  "/Users/user/olymp/AirCanvas/AirCanvas/Image/ImageConverter.cpp" "CMakeFiles/AirCanvas.dir/Image/ImageConverter.cpp.o" "gcc" "CMakeFiles/AirCanvas.dir/Image/ImageConverter.cpp.o.d"
   "/Users/user/olymp/AirCanvas/AirCanvas/main.cpp" "CMakeFiles/AirCanvas.dir/main.cpp.o" "gcc" "CMakeFiles/AirCanvas.dir/main.cpp.o.d"
   )
 

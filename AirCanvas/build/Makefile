@@ -65,6 +65,16 @@ CMAKE_BINARY_DIR = /Users/user/olymp/AirCanvas/AirCanvas/build
 #=============================================================================
 # Targets provided globally by CMake.
 
+# Special rule for the target test
+test:
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Running tests..."
+	/opt/homebrew/bin/ctest $(ARGS)
+.PHONY : test
+
+# Special rule for the target test
+test/fast: test
+.PHONY : test/fast
+
 # Special rule for the target edit_cache
 edit_cache:
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Running CMake cache editor..."
@@ -130,7 +140,43 @@ AirCanvas/fast:
 .PHONY : AirCanvas/fast
 
 #=============================================================================
+# Target rules for targets named tests
+
+# Build rule for target.
+tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tests
+.PHONY : tests
+
+# fast build rule for target.
+tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tests.dir/build.make CMakeFiles/tests.dir/build
+.PHONY : tests/fast
+
+#=============================================================================
+# Target rules for targets named canvas_tests
+
+# Build rule for target.
+canvas_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 canvas_tests
+.PHONY : canvas_tests
+
+# fast build rule for target.
+canvas_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/canvas_tests.dir/build.make CMakeFiles/canvas_tests.dir/build
+.PHONY : canvas_tests/fast
+
+#=============================================================================
 # Convenience rules to build test dependencies.
+
+# Build the dependencies of a test.
+test_prep/canvas_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_prep/canvas_tests
+.PHONY : test_prep/canvas_tests
+
+# Build the dependencies of a test.
+test_prep/tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_prep/tests
+.PHONY : test_prep/tests
 
 # Build the dependencies of a test.
 test_prep/all: cmake_check_build_system
@@ -161,29 +207,128 @@ Camera/Camera.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/AirCanvas.dir/build.make CMakeFiles/AirCanvas.dir/Camera/Camera.cpp.s
 .PHONY : Camera/Camera.cpp.s
 
-Image/ImageConverter.o: Image/ImageConverter.cpp.o
-.PHONY : Image/ImageConverter.o
+Canvas/Canvas.o: Canvas/Canvas.cpp.o
+.PHONY : Canvas/Canvas.o
 
 # target to build an object file
-Image/ImageConverter.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/AirCanvas.dir/build.make CMakeFiles/AirCanvas.dir/Image/ImageConverter.cpp.o
-.PHONY : Image/ImageConverter.cpp.o
+Canvas/Canvas.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/canvas_tests.dir/build.make CMakeFiles/canvas_tests.dir/Canvas/Canvas.cpp.o
+.PHONY : Canvas/Canvas.cpp.o
 
-Image/ImageConverter.i: Image/ImageConverter.cpp.i
-.PHONY : Image/ImageConverter.i
+Canvas/Canvas.i: Canvas/Canvas.cpp.i
+.PHONY : Canvas/Canvas.i
 
 # target to preprocess a source file
-Image/ImageConverter.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/AirCanvas.dir/build.make CMakeFiles/AirCanvas.dir/Image/ImageConverter.cpp.i
-.PHONY : Image/ImageConverter.cpp.i
+Canvas/Canvas.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/canvas_tests.dir/build.make CMakeFiles/canvas_tests.dir/Canvas/Canvas.cpp.i
+.PHONY : Canvas/Canvas.cpp.i
 
-Image/ImageConverter.s: Image/ImageConverter.cpp.s
-.PHONY : Image/ImageConverter.s
+Canvas/Canvas.s: Canvas/Canvas.cpp.s
+.PHONY : Canvas/Canvas.s
 
 # target to generate assembly for a file
-Image/ImageConverter.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/AirCanvas.dir/build.make CMakeFiles/AirCanvas.dir/Image/ImageConverter.cpp.s
-.PHONY : Image/ImageConverter.cpp.s
+Canvas/Canvas.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/canvas_tests.dir/build.make CMakeFiles/canvas_tests.dir/Canvas/Canvas.cpp.s
+.PHONY : Canvas/Canvas.cpp.s
+
+Geometry/Geometry.o: Geometry/Geometry.cpp.o
+.PHONY : Geometry/Geometry.o
+
+# target to build an object file
+Geometry/Geometry.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tests.dir/build.make CMakeFiles/tests.dir/Geometry/Geometry.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/canvas_tests.dir/build.make CMakeFiles/canvas_tests.dir/Geometry/Geometry.cpp.o
+.PHONY : Geometry/Geometry.cpp.o
+
+Geometry/Geometry.i: Geometry/Geometry.cpp.i
+.PHONY : Geometry/Geometry.i
+
+# target to preprocess a source file
+Geometry/Geometry.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tests.dir/build.make CMakeFiles/tests.dir/Geometry/Geometry.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/canvas_tests.dir/build.make CMakeFiles/canvas_tests.dir/Geometry/Geometry.cpp.i
+.PHONY : Geometry/Geometry.cpp.i
+
+Geometry/Geometry.s: Geometry/Geometry.cpp.s
+.PHONY : Geometry/Geometry.s
+
+# target to generate assembly for a file
+Geometry/Geometry.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tests.dir/build.make CMakeFiles/tests.dir/Geometry/Geometry.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/canvas_tests.dir/build.make CMakeFiles/canvas_tests.dir/Geometry/Geometry.cpp.s
+.PHONY : Geometry/Geometry.cpp.s
+
+GestureClassifier/GestureClassifier.o: GestureClassifier/GestureClassifier.cpp.o
+.PHONY : GestureClassifier/GestureClassifier.o
+
+# target to build an object file
+GestureClassifier/GestureClassifier.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tests.dir/build.make CMakeFiles/tests.dir/GestureClassifier/GestureClassifier.cpp.o
+.PHONY : GestureClassifier/GestureClassifier.cpp.o
+
+GestureClassifier/GestureClassifier.i: GestureClassifier/GestureClassifier.cpp.i
+.PHONY : GestureClassifier/GestureClassifier.i
+
+# target to preprocess a source file
+GestureClassifier/GestureClassifier.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tests.dir/build.make CMakeFiles/tests.dir/GestureClassifier/GestureClassifier.cpp.i
+.PHONY : GestureClassifier/GestureClassifier.cpp.i
+
+GestureClassifier/GestureClassifier.s: GestureClassifier/GestureClassifier.cpp.s
+.PHONY : GestureClassifier/GestureClassifier.s
+
+# target to generate assembly for a file
+GestureClassifier/GestureClassifier.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tests.dir/build.make CMakeFiles/tests.dir/GestureClassifier/GestureClassifier.cpp.s
+.PHONY : GestureClassifier/GestureClassifier.cpp.s
+
+Hand/Hand.o: Hand/Hand.cpp.o
+.PHONY : Hand/Hand.o
+
+# target to build an object file
+Hand/Hand.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tests.dir/build.make CMakeFiles/tests.dir/Hand/Hand.cpp.o
+.PHONY : Hand/Hand.cpp.o
+
+Hand/Hand.i: Hand/Hand.cpp.i
+.PHONY : Hand/Hand.i
+
+# target to preprocess a source file
+Hand/Hand.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tests.dir/build.make CMakeFiles/tests.dir/Hand/Hand.cpp.i
+.PHONY : Hand/Hand.cpp.i
+
+Hand/Hand.s: Hand/Hand.cpp.s
+.PHONY : Hand/Hand.s
+
+# target to generate assembly for a file
+Hand/Hand.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tests.dir/build.make CMakeFiles/tests.dir/Hand/Hand.cpp.s
+.PHONY : Hand/Hand.cpp.s
+
+canvas_tests.o: canvas_tests.cpp.o
+.PHONY : canvas_tests.o
+
+# target to build an object file
+canvas_tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/canvas_tests.dir/build.make CMakeFiles/canvas_tests.dir/canvas_tests.cpp.o
+.PHONY : canvas_tests.cpp.o
+
+canvas_tests.i: canvas_tests.cpp.i
+.PHONY : canvas_tests.i
+
+# target to preprocess a source file
+canvas_tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/canvas_tests.dir/build.make CMakeFiles/canvas_tests.dir/canvas_tests.cpp.i
+.PHONY : canvas_tests.cpp.i
+
+canvas_tests.s: canvas_tests.cpp.s
+.PHONY : canvas_tests.s
+
+# target to generate assembly for a file
+canvas_tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/canvas_tests.dir/build.make CMakeFiles/canvas_tests.dir/canvas_tests.cpp.s
+.PHONY : canvas_tests.cpp.s
 
 main.o: main.cpp.o
 .PHONY : main.o
@@ -209,6 +354,30 @@ main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/AirCanvas.dir/build.make CMakeFiles/AirCanvas.dir/main.cpp.s
 .PHONY : main.cpp.s
 
+tests.o: tests.cpp.o
+.PHONY : tests.o
+
+# target to build an object file
+tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tests.dir/build.make CMakeFiles/tests.dir/tests.cpp.o
+.PHONY : tests.cpp.o
+
+tests.i: tests.cpp.i
+.PHONY : tests.i
+
+# target to preprocess a source file
+tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tests.dir/build.make CMakeFiles/tests.dir/tests.cpp.i
+.PHONY : tests.cpp.i
+
+tests.s: tests.cpp.s
+.PHONY : tests.s
+
+# target to generate assembly for a file
+tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tests.dir/build.make CMakeFiles/tests.dir/tests.cpp.s
+.PHONY : tests.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -217,16 +386,34 @@ help:
 	@echo "... depend"
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
+	@echo "... test"
 	@echo "... AirCanvas"
+	@echo "... canvas_tests"
+	@echo "... tests"
 	@echo "... Camera/Camera.o"
 	@echo "... Camera/Camera.i"
 	@echo "... Camera/Camera.s"
-	@echo "... Image/ImageConverter.o"
-	@echo "... Image/ImageConverter.i"
-	@echo "... Image/ImageConverter.s"
+	@echo "... Canvas/Canvas.o"
+	@echo "... Canvas/Canvas.i"
+	@echo "... Canvas/Canvas.s"
+	@echo "... Geometry/Geometry.o"
+	@echo "... Geometry/Geometry.i"
+	@echo "... Geometry/Geometry.s"
+	@echo "... GestureClassifier/GestureClassifier.o"
+	@echo "... GestureClassifier/GestureClassifier.i"
+	@echo "... GestureClassifier/GestureClassifier.s"
+	@echo "... Hand/Hand.o"
+	@echo "... Hand/Hand.i"
+	@echo "... Hand/Hand.s"
+	@echo "... canvas_tests.o"
+	@echo "... canvas_tests.i"
+	@echo "... canvas_tests.s"
 	@echo "... main.o"
 	@echo "... main.i"
 	@echo "... main.s"
+	@echo "... tests.o"
+	@echo "... tests.i"
+	@echo "... tests.s"
 .PHONY : help
 
 

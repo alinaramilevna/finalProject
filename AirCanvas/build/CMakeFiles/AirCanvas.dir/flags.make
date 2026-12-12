@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I/Users/user/olymp/AirCanvas/AirCanvas -I/Users/user/olymp/AirCanvas/AirCanvas/Camera -I/Users/user/olymp/AirCanvas/AirCanvas/Image -isystem /Users/user/aircanvas-deps/opencv-4.10.0/include/opencv4
+CXX_INCLUDES = -I/Users/user/olymp/AirCanvas/AirCanvas/. -I/Users/user/olymp/AirCanvas/AirCanvas/Camera -isystem /Users/user/aircanvas-deps/opencv-4.10.0/include/opencv4
 
 CXX_FLAGSarm64 = -std=c++20 -arch arm64
 

@@ -48,9 +48,9 @@ std::vector<Hand> HandTracker::convertToHand(
             );
 
             points[j] = Point(
-                landmark.x(),
-                landmark.y(),
-                landmark.z()
+                landmark.x() * width_,
+                landmark.y() * height_,
+                landmark.z() * width_
             );
         }
 
@@ -199,7 +199,7 @@ std::vector<Hand> HandTracker::process(const cv::Mat& frame) {
   if (!image) {
     return {};
   }
-
+  
   // если рук в кадре нет, callback не вызовется,
   // поэтому заранее очищаем прошлый результат
   {
@@ -207,6 +207,9 @@ std::vector<Hand> HandTracker::process(const cv::Mat& frame) {
     pending_results_.clear();
     last_hands_.clear();
   }
+  
+  width_ = frame.cols;
+  height_ = frame.rows;
 
   absl::Status status = graph_.AddPacketToInputStream(
       "input_video",

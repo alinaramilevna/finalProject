@@ -1,0 +1,17 @@
+Палец  вершина угла  вектор к основанию  вектор к кончику
+
+
+Указательный  IndexFingerPIP  IndexFingerMCP  IndexFingerTIP
+
+
+Средний  MiddleFingerPIP  MiddleFingerMCP  MiddleFingerTIP
+
+
+Безымянный  RingFingerPIP  RingFingerMCP  RingFingerTIP
+
+
+Мизинец  PinkyPIP  PinkyMCP  PinkyTIP
+
+
+Большой  ThumbMCP  ThumbCMC  ThumbTIP
+

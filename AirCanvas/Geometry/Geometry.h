@@ -41,6 +41,8 @@ public:
   long double operator*(const Vector& other) const;
   
   long double getLength() const;
+  
+  // результат в радинах
   long double getAngle(const Vector& other) const;
   
 private:

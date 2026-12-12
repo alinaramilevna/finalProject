@@ -58,6 +58,10 @@ private:
   std::vector<Hand> last_hands_;
   std::mutex results_mutex_;
   
+  // размер кадра, чтобы из нормированных координат получать пиксельные
+  int height_ = 1;
+  int width_ = 1;
+  
   std::map<int64_t, PendingResult> pending_results_;
   
   // получение  пакетов с Landmarks и Handedness со стороны апи выглядит одинаково

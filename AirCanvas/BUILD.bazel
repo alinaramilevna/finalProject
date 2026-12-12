@@ -3,9 +3,9 @@ load("@rules_cc//cc:cc_library.bzl", "cc_library")
 
 cc_library(
     name = "core",
-    srcs = glob(["Camera/*.cpp", "Image/*.cpp", "Hand/*.cpp", "Geometry/*.cpp", "HandTracker/*.cpp"]),
+    srcs = glob(["Camera/*.cpp", "Image/*.cpp", "Hand/*.cpp", "Geometry/*.cpp", "HandTracker/*.cpp", "GestureClassifier/*.cpp", "Canvas/*.cpp"]),
     hdrs = glob(["*.h", "*/*.h"]),
-    includes = [".", "Camera", "Image", "Hand", "Geometry", "HandTracker"],
+    includes = [".", "Camera", "Image", "Hand", "Geometry", "HandTracker", "GestureClassifier", "HoldDetector", "Canvas"],
     deps = [
         "//mediapipe/framework:calculator_framework",
         "//mediapipe/framework/formats:image_frame",
@@ -22,8 +22,8 @@ cc_library(
 )
 
 cc_binary(
-    name = "hand_demo",
-    srcs = ["hand_demo.cpp"],
+    name = "aircanvas",
+    srcs = ["main.cpp"],
     data = [
         "//mediapipe/modules/hand_landmark:hand_landmark_full.tflite",
         "//mediapipe/modules/palm_detection:palm_detection_full.tflite",

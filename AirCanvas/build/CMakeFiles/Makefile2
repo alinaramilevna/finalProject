@@ -64,10 +64,14 @@ CMAKE_BINARY_DIR = /Users/user/olymp/AirCanvas/AirCanvas/build
 
 # The main recursive "all" target.
 all: CMakeFiles/AirCanvas.dir/all
+all: CMakeFiles/tests.dir/all
+all: CMakeFiles/canvas_tests.dir/all
 .PHONY : all
 
 # The main recursive "codegen" target.
 codegen: CMakeFiles/AirCanvas.dir/codegen
+codegen: CMakeFiles/tests.dir/codegen
+codegen: CMakeFiles/canvas_tests.dir/codegen
 .PHONY : codegen
 
 # The main recursive "preinstall" target.
@@ -76,6 +80,8 @@ preinstall:
 
 # The main recursive "clean" target.
 clean: CMakeFiles/AirCanvas.dir/clean
+clean: CMakeFiles/tests.dir/clean
+clean: CMakeFiles/canvas_tests.dir/clean
 .PHONY : clean
 
 #=============================================================================
@@ -85,12 +91,12 @@ clean: CMakeFiles/AirCanvas.dir/clean
 CMakeFiles/AirCanvas.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/AirCanvas.dir/build.make CMakeFiles/AirCanvas.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/AirCanvas.dir/build.make CMakeFiles/AirCanvas.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/user/olymp/AirCanvas/AirCanvas/build/CMakeFiles --progress-num=1,2,3,4 "Built target AirCanvas"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/user/olymp/AirCanvas/AirCanvas/build/CMakeFiles --progress-num=1,2,3 "Built target AirCanvas"
 .PHONY : CMakeFiles/AirCanvas.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/AirCanvas.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/user/olymp/AirCanvas/AirCanvas/build/CMakeFiles 4
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/user/olymp/AirCanvas/AirCanvas/build/CMakeFiles 3
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/AirCanvas.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/user/olymp/AirCanvas/AirCanvas/build/CMakeFiles 0
 .PHONY : CMakeFiles/AirCanvas.dir/rule
@@ -102,7 +108,7 @@ AirCanvas: CMakeFiles/AirCanvas.dir/rule
 # codegen rule for target.
 CMakeFiles/AirCanvas.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/AirCanvas.dir/build.make CMakeFiles/AirCanvas.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/user/olymp/AirCanvas/AirCanvas/build/CMakeFiles --progress-num=1,2,3,4 "Finished codegen for target AirCanvas"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/user/olymp/AirCanvas/AirCanvas/build/CMakeFiles --progress-num=1,2,3 "Finished codegen for target AirCanvas"
 .PHONY : CMakeFiles/AirCanvas.dir/codegen
 
 # clean rule for target.
@@ -111,10 +117,83 @@ CMakeFiles/AirCanvas.dir/clean:
 .PHONY : CMakeFiles/AirCanvas.dir/clean
 
 #=============================================================================
+# Target rules for target CMakeFiles/tests.dir
+
+# All Build rule for target.
+CMakeFiles/tests.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tests.dir/build.make CMakeFiles/tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tests.dir/build.make CMakeFiles/tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/user/olymp/AirCanvas/AirCanvas/build/CMakeFiles --progress-num=8,9,10,11,12 "Built target tests"
+.PHONY : CMakeFiles/tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/user/olymp/AirCanvas/AirCanvas/build/CMakeFiles 5
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/user/olymp/AirCanvas/AirCanvas/build/CMakeFiles 0
+.PHONY : CMakeFiles/tests.dir/rule
+
+# Convenience name for target.
+tests: CMakeFiles/tests.dir/rule
+.PHONY : tests
+
+# codegen rule for target.
+CMakeFiles/tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tests.dir/build.make CMakeFiles/tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/user/olymp/AirCanvas/AirCanvas/build/CMakeFiles --progress-num=8,9,10,11,12 "Finished codegen for target tests"
+.PHONY : CMakeFiles/tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tests.dir/build.make CMakeFiles/tests.dir/clean
+.PHONY : CMakeFiles/tests.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/canvas_tests.dir
+
+# All Build rule for target.
+CMakeFiles/canvas_tests.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/canvas_tests.dir/build.make CMakeFiles/canvas_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/canvas_tests.dir/build.make CMakeFiles/canvas_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/user/olymp/AirCanvas/AirCanvas/build/CMakeFiles --progress-num=4,5,6,7 "Built target canvas_tests"
+.PHONY : CMakeFiles/canvas_tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/canvas_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/user/olymp/AirCanvas/AirCanvas/build/CMakeFiles 4
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/canvas_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/user/olymp/AirCanvas/AirCanvas/build/CMakeFiles 0
+.PHONY : CMakeFiles/canvas_tests.dir/rule
+
+# Convenience name for target.
+canvas_tests: CMakeFiles/canvas_tests.dir/rule
+.PHONY : canvas_tests
+
+# codegen rule for target.
+CMakeFiles/canvas_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/canvas_tests.dir/build.make CMakeFiles/canvas_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/user/olymp/AirCanvas/AirCanvas/build/CMakeFiles --progress-num=4,5,6,7 "Finished codegen for target canvas_tests"
+.PHONY : CMakeFiles/canvas_tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/canvas_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/canvas_tests.dir/build.make CMakeFiles/canvas_tests.dir/clean
+.PHONY : CMakeFiles/canvas_tests.dir/clean
+
+#=============================================================================
 # Targets to build the dependencies of tests.
 
+# Build the dependencies of a test.
+test_prep/canvas_tests: CMakeFiles/canvas_tests.dir/all
+.PHONY : test_prep/canvas_tests
+
+# Build the dependencies of a test.
+test_prep/tests: CMakeFiles/tests.dir/all
+.PHONY : test_prep/tests
+
 # Build the dependencies of all tests.
-test_prep/all:
+test_prep/all: test_prep/canvas_tests
+test_prep/all: test_prep/tests
 .PHONY : test_prep/all
 
 #=============================================================================

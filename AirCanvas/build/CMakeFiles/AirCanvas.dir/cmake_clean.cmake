@@ -3,8 +3,6 @@ file(REMOVE_RECURSE
   "AirCanvas.pdb"
   "CMakeFiles/AirCanvas.dir/Camera/Camera.cpp.o"
   "CMakeFiles/AirCanvas.dir/Camera/Camera.cpp.o.d"
-  "CMakeFiles/AirCanvas.dir/Image/ImageConverter.cpp.o"
-  "CMakeFiles/AirCanvas.dir/Image/ImageConverter.cpp.o.d"
   "CMakeFiles/AirCanvas.dir/main.cpp.o"
   "CMakeFiles/AirCanvas.dir/main.cpp.o.d"
 )

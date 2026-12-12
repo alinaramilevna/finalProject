@@ -1,3 +1,6 @@
 /Users/user/olymp/AirCanvas/AirCanvas/build/CMakeFiles/AirCanvas.dir
+/Users/user/olymp/AirCanvas/AirCanvas/build/CMakeFiles/tests.dir
+/Users/user/olymp/AirCanvas/AirCanvas/build/CMakeFiles/canvas_tests.dir
+/Users/user/olymp/AirCanvas/AirCanvas/build/CMakeFiles/test.dir
 /Users/user/olymp/AirCanvas/AirCanvas/build/CMakeFiles/edit_cache.dir
 /Users/user/olymp/AirCanvas/AirCanvas/build/CMakeFiles/rebuild_cache.dir

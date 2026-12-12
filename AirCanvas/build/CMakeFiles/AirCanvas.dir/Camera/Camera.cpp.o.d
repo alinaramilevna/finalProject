@@ -1033,4 +1033,4 @@ CMakeFiles/AirCanvas.dir/Camera/Camera.cpp.o: \
   /Users/user/aircanvas-deps/opencv-4.10.0/include/opencv4/opencv2/core/utility.hpp \
   /Users/user/aircanvas-deps/opencv-4.10.0/include/opencv4/opencv2/core/optim.hpp \
   /Users/user/aircanvas-deps/opencv-4.10.0/include/opencv4/opencv2/core/ovx.hpp \
-  /Users/user/olymp/AirCanvas/AirCanvas/Errors.h
+  /Users/user/olymp/AirCanvas/AirCanvas/./Errors.h
